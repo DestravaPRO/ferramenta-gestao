@@ -134,9 +134,12 @@ footer .cta a:hover{background:var(--pet)}
 .bb.dk:hover{background:var(--ink);color:var(--off)}
 .acmsg{flex-basis:100%;font-size:13px;color:var(--t2p,#A8C8C4);min-height:0;margin:0}
 .acmsg:empty{display:none}
-.sync{margin-top:72px;border-top:1px solid var(--bor);padding:18px 0 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.fav{margin-top:56px;background:var(--lime);padding:16px 20px;display:flex;align-items:center;gap:14px}
+.fav p{font-size:17px;line-height:1.35}
+.fav b{font-family:Archivo,Arial,sans-serif;font-weight:900}
+.sync{margin-top:28px;border-top:1px solid var(--bor);padding:18px 0 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .sync p{font-size:13px;color:var(--t3);max-width:560px;line-height:1.5}
-.sync .sync-t{color:var(--t2);font-weight:500;margin-bottom:2px}
+.sync .sync-t{color:var(--car);font-weight:500;margin-bottom:2px}
 .sync .bb.dk{height:34px;font-size:13px;padding:0 12px;border-width:1px;border-color:var(--t3);color:var(--t2)}
 .sync .acmsg{color:var(--pet)}
 @media (max-width:760px){
@@ -188,6 +191,7 @@ footer .cta a:hover{background:var(--pet)}
 <button class="choice" type="button" style="--c:#2FC7AE" onclick="go('plan')"><span class="n">02</span><span class="t">Planejamento</span><span class="d">Transforme uma ideia em plano com as 7 perguntas do 5W2H.</span><span class="go">Começar →</span></button>
 <button class="choice" type="button" style="--c:#E0857F" onclick="go('prio')"><span class="n">03</span><span class="t">Priorização</span><span class="d">Liste as tarefas, dê as notas da Matriz GUT e descubra o que vem primeiro.</span><span class="go">Começar →</span></button>
 </div>
+<div class="fav"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z" fill="#111C18"/></svg><p><b>Favorite esta página no seu navegador</b> para acessar com facilidade depois.</p></div>
 <div class="sync"><div><p class="sync-t">Não temos acesso nem armazenamos os seus dados. Seu acervo fica disponível apenas para você, no navegador em que você acessar.</p><p>Vai usar outro computador ou o celular? Baixe o arquivo do acervo aqui e carregue lá.</p></div><div class="acg"><button class="bb dk" type="button" onclick="exportar()">Baixar meu acervo</button><label class="bb dk" for="imp" style="cursor:pointer">Carregar acervo</label><input id="imp" type="file" accept=".json,application/json" hidden onchange="importar(this)"></div><p class="acmsg" id="msg-home" role="status"></p></div>
 </section>
 
