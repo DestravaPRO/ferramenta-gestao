@@ -52,6 +52,8 @@ textarea:focus,input:focus,select:focus{border-color:var(--pet);box-shadow:0 0 0
 .big-q span{font-family:Archivo,Arial,sans-serif;font-weight:900;font-size:clamp(24px,4vw,34px);letter-spacing:-.03em;line-height:1.1}
 .big-q input{width:auto;min-width:160px;flex:1;max-width:320px;font-family:Archivo,Arial,sans-serif;font-weight:900;font-size:clamp(22px,3.6vw,30px);background:transparent;border:0;border-bottom:3px solid var(--ink);padding:2px 4px}
 .big-q input:focus{box-shadow:none;background:rgba(255,255,255,.4)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.duo .card{margin-top:0}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
 .grid3 .card{margin-top:0}
 .tagl{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--pet);margin-bottom:4px;display:block}
@@ -117,7 +119,7 @@ footer .cta a:hover{background:var(--pet)}
 .partner a{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.08em;color:var(--pet)}
 #print{display:none}
 @media (max-width:760px){
- .choices,.grid3,.gut-help{grid-template-columns:1fr}
+ .choices,.grid3,.gut-help,.duo{grid-template-columns:1fr}
  .choice{min-height:0}
  .w-row{grid-template-columns:1fr;gap:8px}
  .task{grid-template-columns:repeat(3,minmax(0,1fr)) 44px}
@@ -174,7 +176,7 @@ footer .cta a:hover{background:var(--pet)}
 <p class="lead">Antes de planejar, olhe para trás e pare de carregar planos da sua “eu do passado”.</p>
 <div class="big-q"><span>O que eu levo de</span><input id="rev-of" type="text" data-k="rev-of" value="2026" aria-label="Período ou área da revisão"><span>?</span></div>
 <p class="note">Pode ser 2026, janeiro, um projeto, a clínica, o seu trabalho no consultório… você escolhe.</p>
-<div class="card"><label class="q" for="rev-1">O que me alavanca e o que drena a minha energia?</label><textarea id="rev-1" data-k="rev-1"></textarea></div>
+<div class="duo"><div class="card"><label class="q" for="rev-1">O que me alavanca?</label><textarea id="rev-1" data-k="rev-1"></textarea></div><div class="card"><label class="q" for="rev-1b">O que drena a minha energia?</label><textarea id="rev-1b" data-k="rev-1b"></textarea></div></div>
 <div class="card"><label class="q" for="rev-2">Do que eu me orgulho e quero investir mais tempo?</label><textarea id="rev-2" data-k="rev-2"></textarea></div>
 <div class="card"><label class="q" for="rev-3">Onde vou parar de depositar tanta energia?</label><textarea id="rev-3" data-k="rev-3"></textarea></div>
 <div class="grid3">
@@ -297,7 +299,7 @@ function doc(kind){
   var h=HEAD;
   if(kind==='rev'){
     h+='<p class="eb">Revisão</p><h1>O que eu levo de '+esc(document.getElementById('rev-of').value)+'?</h1>'+
-    [['O que me alavanca e o que drena a minha energia?','rev-1'],['Do que eu me orgulho e quero investir mais tempo?','rev-2'],['Onde vou parar de depositar tanta energia?','rev-3']].map(function(q){return '<div class="pb"><p class="k">'+q[0]+'</p><p class="v">'+v(q[1])+'</p></div>'}).join('')+
+    [['O que me alavanca?','rev-1'],['O que drena a minha energia?','rev-1b'],['Do que eu me orgulho e quero investir mais tempo?','rev-2'],['Onde vou parar de depositar tanta energia?','rev-3']].map(function(q){return '<div class="pb"><p class="k">'+q[0]+'</p><p class="v">'+v(q[1])+'</p></div>'}).join('')+
     [['Curto prazo · próximas 12 semanas','c'],['Médio prazo · ao longo do ano','m'],['Longo prazo · fica para depois, sem culpa','l']].map(function(q){var it=S.lists[q[1]];return '<div class="pb"><p class="k">'+q[0]+'</p>'+(it.length?'<ol class="v" style="padding-left:20px;white-space:normal">'+it.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ol>':'<p class="v"></p>')+'</div>'}).join('');
   }else if(kind==='plan'){
     var wd=(S.when==='na'?'Naquela data: ':'Até aquela data: ')+fmtDate(S['w-date'])+(S['w-when']?' · '+v('w-when'):'');
